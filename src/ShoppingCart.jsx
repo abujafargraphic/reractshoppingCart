@@ -43,14 +43,20 @@ function ShoppingCart(){
   return(
     <>
     <form onSubmit={addShopping}> 
-    <input
+     <input
   type="file"
   accept="image/*"
   onChange={e => {
     const file = e.target.files[0];
 
     if (file) {
-      Setimage(URL.createObjectURL(file));
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        Setimage(reader.result);
+      };
+
+      reader.readAsDataURL(file);
     }
   }}
 />
