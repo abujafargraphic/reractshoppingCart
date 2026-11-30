@@ -8,7 +8,7 @@ import Items from './Items';
 import Form from './Form';
 import Product from './Product';
 import { bookContext } from './BookContext';
-import Expense from './Expense';
+import ShoppingCart from './ShoppingCart';
 function App() {
       const [cart, setCart] = useState(() => {
         const savedCart = localStorage.getItem("carts");
@@ -42,7 +42,7 @@ function App() {
 </bookContext.Provider>
 <Items/>
 <Form/>
-<Expense/>
+<ShoppingCart/>
   </>
   )
 }
