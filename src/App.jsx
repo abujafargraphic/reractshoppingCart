@@ -2,13 +2,16 @@ import { useState , useEffect} from 'react';
 import { CartContext } from './CartContext';
 import './App.css';
 import Cart from './Cart';
-import Book from './Book';
 import Store from './Store';
 import Items from './Items';
 import Form from './Form';
 import Product from './Product';
 import { bookContext } from './BookContext';
 import ShoppingCart from './ShoppingCart';
+import Counter from './Counter';
+import Quantity from './Quantity';
+import ProductManager from './ProductManager';
+import ReducerForm from './ReducerForm';
 function App() {
       const [cart, setCart] = useState(() => {
         const savedCart = localStorage.getItem("carts");
@@ -43,6 +46,10 @@ function App() {
 <Items/>
 <Form/>
 <ShoppingCart/>
+<Counter/>
+<Quantity/>
+<ProductManager/>
+<ReducerForm/>
   </>
   )
 }
