@@ -12,6 +12,9 @@ import Counter from './Counter';
 import Quantity from './Quantity';
 import ProductManager from './ProductManager';
 import ReducerForm from './ReducerForm';
+import Useref from './Useref';
+import Refname from './Refname';
+import RenderCounter from './RenderCounter';
 function App() {
       const [cart, setCart] = useState(() => {
         const savedCart = localStorage.getItem("carts");
@@ -50,6 +53,9 @@ function App() {
 <Quantity/>
 <ProductManager/>
 <ReducerForm/>
+<Useref/>
+<Refname/>
+<RenderCounter/>
   </>
   )
 }
