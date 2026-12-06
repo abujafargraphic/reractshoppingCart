@@ -1,10 +1,8 @@
 import { useState , useEffect} from 'react';
-import Test from './Test';
-import Parent from './parent';
-import Search from './Search';
-import useCounters from './Counters';
+import ProductFrm from './components/ProductFrm';
+import ProductLst from './components/ProductLst';
 function App() {
-   const { count, increase, decrease, reset } = useCounters();
+
       const [cart, setCart] = useState(() => {
         const savedCart = localStorage.getItem("carts");
 
@@ -24,17 +22,26 @@ function App() {
     useEffect(() => {
      localStorage.setItem("books", JSON.stringify(book))
     },[book])
+
+    const [products, Setproducts] = useState([])
+     
+
+     function addProduct(name){
+      const newProduct = {
+      id: Date.now(),
+      name: name,
+      price: 30
+     };
+
+      Setproducts(prev => [...prev, newProduct])
+     }
   return(
     <> 
   <h1>My React Practice</h1>
  
-<Parent/>
-<Search/>
-<Test/>
-            <h2>{count}</h2>
-            <button onClick={increase}>Increase</button>
-            <button onClick={decrease}>Decrease</button>
-            <button onClick={reset}>Reset</button>
+
+<ProductFrm />
+<ProductLst />
   </>
   )
 }
