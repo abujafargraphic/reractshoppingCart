@@ -1,8 +1,10 @@
 import { useState , useEffect} from 'react';
-
+import Test from './Test';
 import Parent from './parent';
 import Search from './Search';
+import useCounters from './Counters';
 function App() {
+   const { count, increase, decrease, reset } = useCounters();
       const [cart, setCart] = useState(() => {
         const savedCart = localStorage.getItem("carts");
 
@@ -28,6 +30,11 @@ function App() {
  
 <Parent/>
 <Search/>
+<Test/>
+            <h2>{count}</h2>
+            <button onClick={increase}>Increase</button>
+            <button onClick={decrease}>Decrease</button>
+            <button onClick={reset}>Reset</button>
   </>
   )
 }
