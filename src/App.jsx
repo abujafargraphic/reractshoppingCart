@@ -1,6 +1,11 @@
 import { useState , useEffect} from 'react';
 import ProductFrm from './components/ProductFrm';
 import ProductLst from './components/ProductLst';
+import ReducerProductsProvider from './context/ReducerProductsContext';
+import ReducerAddProducts from './components/ReducerAddProducts';
+import ReducerProductsList from './components/ReducerProductsList';
+import ReducerDeleteProducts from './components/ReducerDeleteProducts';
+import ReducerEditProduct from './components/ReducerEditProduct';
 function App() {
 
       const [cart, setCart] = useState(() => {
@@ -42,6 +47,13 @@ function App() {
 
 <ProductFrm />
 <ProductLst />
+ <ReducerProductsProvider>
+  <ReducerAddProducts/>
+  <ReducerProductsList/>
+  <ReducerDeleteProducts/>
+ <ReducerEditProduct/>
+
+ </ReducerProductsProvider>
   </>
   )
 }
