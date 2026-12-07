@@ -1,4 +1,4 @@
-import { createContext, useReducer } from "react";
+import { createContext, useEffect, useReducer } from "react";
 
 export const ReducerProductsContext = createContext();
  function reducer(state, action){
@@ -13,13 +13,28 @@ if (action.type === "delete") {
       ? { ...item, ...action.product }
       : item
   );
-}
+} 
+  return state;
+
  }
  
 
  function ReducerProductsProvider({ children }) {
-  const [products, dispatch] = useReducer(reducer, []);
+const [products, dispatch] = useReducer(
+  reducer,
+  [],
+  () => {
+    const savedProducts = localStorage.getItem("reducerProducts");
 
+    return savedProducts
+      ? JSON.parse(savedProducts)
+      : [];
+  }
+);
+
+useEffect(() => {
+    localStorage.setItem("reducerProducts", JSON.stringify(products))
+}, [products])
   return (
     <ReducerProductsContext.Provider value={{ products, dispatch }}>
       {children}
