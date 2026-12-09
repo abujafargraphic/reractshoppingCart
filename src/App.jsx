@@ -12,6 +12,9 @@ import AddProduct from "./AddProduct";
 import EditProduct from "./EditProduct";
 import UseParamProduct from "./UseparamProduct";
 import UseParamDetails from "./UseParamDetails";
+import UseNavigatePractice from "./UseNavigatePractice";
+import UseLocationPractice from "./UseLocationPractice";
+import UseLocationFilter from "./UseLocationFilter";
 function App() {
   return (
     <> 
@@ -77,7 +80,19 @@ function App() {
   element={<UseParamDetails />}
 />
  
+<Route
+  path="/use-navigate"
+  element={<UseNavigatePractice />}
+/>
 
+ <Route
+  path="/use-location"
+  element={<UseLocationPractice />}
+/>
+<Route
+  path="/use-location-filter"
+  element={<UseLocationFilter />}
+/>
       </Routes>
 
     </BrowserRouter>
