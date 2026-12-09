@@ -4,8 +4,17 @@ import About from "./About";
 import Products from "./Products";
 import Homes from "./Homes";
 import ProductDetails from "./ProductDetails";
+import Dashboard from "./Dashboard";
+import Overview from "./Overview";
+import Prducts from "./Prducts";
+import Customers from "./Customers";
+import AddProduct from "./AddProduct";
+import EditProduct from "./EditProduct";
+import UseParamProduct from "./UseparamProduct";
+import UseParamDetails from "./UseParamDetails";
 function App() {
   return (
+    <> 
     <BrowserRouter>
     <nav>
       <NavLink
@@ -34,6 +43,8 @@ function App() {
 >
   Homes
 </NavLink>
+  <NavLink to="/dashboard">Dashboard</NavLink>
+
 
 
 
@@ -45,9 +56,33 @@ function App() {
         <Route
   path="/products/:id"
   element={<ProductDetails />}
+/>        
+         <Route path="/dashboard" element={<Dashboard />}>
+          <Route index element={<Overview />} />
+          <Route path="customers" element={<Customers />} />
+            <Route path="products" element={<Prducts />}>
+              <Route path="AddProduct" element={<AddProduct />} />
+              <Route path="EditProduct" element={<EditProduct />} />
+
+            </Route>
+
+        </Route>
+        <Route
+  path="/useparam-product"
+  element={<UseParamProduct />}
+
 />
+ <Route
+  path="/useparam-products/:id"
+  element={<UseParamDetails />}
+/>
+ 
+
       </Routes>
+
     </BrowserRouter>
+    
+    </>
   );
 }
 
