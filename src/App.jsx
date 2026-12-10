@@ -15,7 +15,14 @@ import UseParamDetails from "./UseParamDetails";
 import UseNavigatePractice from "./UseNavigatePractice";
 import UseLocationPractice from "./UseLocationPractice";
 import UseLocationFilter from "./UseLocationFilter";
+import UseSearchParamsPractice from "./UseSearchParamPractice";
+import UseSearchParamsFilter from "./UseSearchParamsFilter";
+import ProtectedRoute from "./ProtectedRoute";
+import LoginPractice from "./LoginPractice";
+import NotFound from "./NotFound";
+
 function App() {
+   const isLoggedIn = true;
   return (
     <> 
     <BrowserRouter>
@@ -60,7 +67,11 @@ function App() {
   path="/products/:id"
   element={<ProductDetails />}
 />        
-         <Route path="/dashboard" element={<Dashboard />}>
+         <Route path="/dashboard" element={
+  <ProtectedRoute isLoggedIn={isLoggedIn}>
+    <Dashboard />
+  </ProtectedRoute>
+} >
           <Route index element={<Overview />} />
           <Route path="customers" element={<Customers />} />
             <Route path="products" element={<Prducts />}>
@@ -93,7 +104,27 @@ function App() {
   path="/use-location-filter"
   element={<UseLocationFilter />}
 />
+
+  <Route
+  path="/use-search-params"
+  element={<UseSearchParamsPractice />}
+/>
+
+     <Route
+  path="/search-filter"
+  element={<UseSearchParamsFilter />}
+/>
+
+       <Route
+          path="/login"
+          element={<LoginPractice />}
+        />
+
+        <Route path="*" element={<NotFound />} />
+
       </Routes>
+
+ 
 
     </BrowserRouter>
     
