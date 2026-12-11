@@ -3,12 +3,17 @@ import Home from "./pages/Home";
 import StoreProducts from "./pages/StoreProducts";
 import StoreProductDetails from "./pages/StoreProductDetails";
 import StoreNotFound from "./pages/StoreNotFound";
+import StoreCartProvider from "./pages/StoreCartContext";
+import StoreCart from "./pages/StoreCart";
 function RouterProjectApp() {
   return (
     <BrowserRouter>
+     <StoreCartProvider> 
+
       <nav>
         <NavLink to="/">Home</NavLink>{" "}
         <NavLink to="/store-products">Products</NavLink>
+        <NavLink to="/cart">Cart</NavLink>
       </nav>
 
       <Routes>
@@ -18,8 +23,13 @@ function RouterProjectApp() {
                path="/store-products/:id"
                element={<StoreProductDetails />}
                 />
+       <Route path="/cart" element={<StoreCart />} />
+
        <Route path="*" element={<StoreNotFound />} />
+
       </Routes>
+     </StoreCartProvider>
+
     </BrowserRouter>
   );
 }
