@@ -5,8 +5,12 @@ import StoreProductDetails from "./pages/StoreProductDetails";
 import StoreNotFound from "./pages/StoreNotFound";
 import StoreCartProvider from "./pages/StoreCartContext";
 import StoreCart from "./pages/StoreCart";
+import ApiPagination from "../ApiPagination";
+import ApiSearch from "../ApiSearch";
+import ApiFilterSort from "../ApiFilterSort";
 function RouterProjectApp() {
   return (
+    <> 
     <BrowserRouter>
      <StoreCartProvider> 
 
@@ -31,6 +35,11 @@ function RouterProjectApp() {
      </StoreCartProvider>
 
     </BrowserRouter>
+    <ApiPagination/>
+    <ApiSearch/>
+    <ApiFilterSort/>
+    </>
+
   );
 }
 
