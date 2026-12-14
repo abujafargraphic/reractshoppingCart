@@ -8,6 +8,8 @@ import StoreCart from "./pages/StoreCart";
 import ApiPagination from "../ApiPagination";
 import ApiSearch from "../ApiSearch";
 import ApiFilterSort from "../ApiFilterSort";
+import RaceConditionPractice from "../RaceConditionPractice";
+import SafeProductsPractice from "../SafeProductsPractice";
 function RouterProjectApp() {
   return (
     <> 
@@ -38,6 +40,8 @@ function RouterProjectApp() {
     <ApiPagination/>
     <ApiSearch/>
     <ApiFilterSort/>
+    <RaceConditionPractice/>
+    <SafeProductsPractice/>
     </>
 
   );
