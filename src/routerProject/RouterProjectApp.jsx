@@ -10,6 +10,8 @@ import ApiSearch from "../ApiSearch";
 import ApiFilterSort from "../ApiFilterSort";
 import RaceConditionPractice from "../RaceConditionPractice";
 import SafeProductsPractice from "../SafeProductsPractice";
+import ReusableProducts from "../Component/ReusableProducts";
+import CreateProduct from "../Component/CreateProduct";
 function RouterProjectApp() {
   return (
     <> 
@@ -42,6 +44,8 @@ function RouterProjectApp() {
     <ApiFilterSort/>
     <RaceConditionPractice/>
     <SafeProductsPractice/>
+    <ReusableProducts/>
+    <CreateProduct/>
     </>
 
   );
