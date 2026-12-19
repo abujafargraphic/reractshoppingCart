@@ -1,13 +1,20 @@
-
 export async function getData(endpoint, options = {}) {
-  const response = await fetch(
-    `https://dummyjson.com${endpoint}`,
-    options
-  );
+  try {
+    const response = await fetch(
+      `https://dummyjson.com${endpoint}`,
+      options
+    );
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch data");
+    if (!response.ok) {
+      throw new Error(
+        `HTTP Error: ${response.status}`
+      );
+    }
+
+    return await response.json();
+
+  } catch (error) {
+    console.log("API ERROR:", error);
+    throw error;
   }
-
-  return await response.json();
 }

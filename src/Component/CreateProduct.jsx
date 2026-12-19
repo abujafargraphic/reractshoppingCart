@@ -1,14 +1,13 @@
 
 import { useState } from "react";
-import { getData } from "../services/api";
+import { getData } from "../Services/Api";
 
-function CreateProduct() {
+function CreateProduct({ onProductCreated }) {
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
 
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-
   const [createdProduct, setCreatedProduct] = useState(null);
 
   async function handleSubmit() {
@@ -16,14 +15,17 @@ function CreateProduct() {
     setError("");
     setCreatedProduct(null);
 
+    if (!title.trim() || price === "" || Number(price) <= 0) {
+      setError("Please enter a valid title and price.");
+      return;
+    }
+
     try {
       const product = await getData("/products/add", {
         method: "POST",
-
         headers: {
           "Content-Type": "application/json"
         },
-
         body: JSON.stringify({
           title,
           price: Number(price)
@@ -31,12 +33,12 @@ function CreateProduct() {
       });
 
       setCreatedProduct(product);
+      onProductCreated(product);
 
       setMessage("Product created successfully!");
 
       setTitle("");
       setPrice("");
-
     } catch (error) {
       setError(error.message);
     }
@@ -65,24 +67,14 @@ function CreateProduct() {
       </button>
 
       {message && <p>{message}</p>}
-
       {error && <p>{error}</p>}
 
       {createdProduct && (
         <div>
           <h3>Created Product</h3>
-
-          <p>
-            Title: {createdProduct.title}
-          </p>
-
-          <p>
-            Price: ${createdProduct.price}
-          </p>
-
-          <p>
-            Product ID: {createdProduct.id}
-          </p>
+          <p>Title: {createdProduct.title}</p>
+          <p>Price: ${createdProduct.price}</p>
+          <p>Product ID: {createdProduct.id}</p>
         </div>
       )}
     </div>
