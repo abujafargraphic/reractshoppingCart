@@ -11,6 +11,7 @@ import ApiFilterSort from "../ApiFilterSort";
 import RaceConditionPractice from "../RaceConditionPractice";
 import SafeProductsPractice from "../SafeProductsPractice";
 import ProductManager from "../Component/ProductManager";
+import CrudeManager from "../Crud/CrudManager";
 function RouterProjectApp() {
   return (
     <> 
@@ -44,6 +45,7 @@ function RouterProjectApp() {
     <RaceConditionPractice/>
     <SafeProductsPractice/>
     <ProductManager />
+    <CrudeManager/>
     </>
 
   );
